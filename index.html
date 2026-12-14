@@ -436,9 +436,10 @@
     if (!text || state.sending) return;
     if (!token()) { $("modal").classList.add("open"); input.focus(); return; }
     var mentions = MENTIONS.filter(function (m) { return text.indexOf(m) !== -1; });
+    var kstIso = new Date(Date.now() + 9 * 3600000).toISOString().replace(/\.\d+Z$/, "+09:00");
     var msg = {
       id: newId(), sender: "한울", role: "user", text: text,
-      mentions: mentions, created_at: new Date().toISOString().replace(/\.\d+Z$/, "+00:00")
+      mentions: mentions, created_at: kstIso
     };
     state.sending = true;
     sendBtn.disabled = true;
