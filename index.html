@@ -497,8 +497,19 @@
     if (!b) return;
     var m = b.getAttribute("data-mention");
     var v = input.value.replace(/^\s+/, "");
-    if (v.indexOf(m) === 0) { input.focus(); return; }
-    input.value = m + " " + input.value.replace(/^@\S+\s*/, "");
+    if (m === "@전체") {
+      var body = v.replace(/^(?:@(?:전체|피클|키링|부이|뮤즈)\s*)+/, "");
+      input.value = "@전체 " + body;
+    } else {
+      v = v.replace(/^@전체\s*/, "");
+      if (new RegExp("(^|\\s)" + m + "(\\s|$)").test(v)) {
+        input.value = v;
+      } else {
+        var prefix = (v.match(/^(?:@(?:피클|키링|부이|뮤즈)\s+)+/) || [""])[0];
+        var rest = v.slice(prefix.length);
+        input.value = (prefix ? prefix.replace(/\s+$/, "") + " " : "") + m + " " + rest;
+      }
+    }
     input.focus();
     input.setSelectionRange(input.value.length, input.value.length);
   });
