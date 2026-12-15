@@ -395,8 +395,13 @@
   }
 
   /* ---------- write (SHA 확인 + 충돌 재시도) ---------- */
+  function openModal() {
+    $("tokenInput").value = token();
+    $("modal").classList.add("open");
+  }
+
   function readRemote() {
-    return fetch(API_FILE + "?ref=" + BRANCH, {
+    return fetch(API_FILE + "?ref=" + BRANCH + "&cb=" + Date.now(), {
       headers: authHeaders({ Accept: "application/vnd.github+json" }),
       cache: "no-store"
     }).then(function (r) {
@@ -434,7 +439,7 @@
   function send() {
     var text = (input.value || "").trim();
     if (!text || state.sending) return;
-    if (!token()) { $("modal").classList.add("open"); input.focus(); return; }
+    if (!token()) { openModal(); return; }
     var mentions = MENTIONS.filter(function (m) { return text.indexOf(m) !== -1; });
     var kstIso = new Date(Date.now() + 9 * 3600000).toISOString().replace(/\.\d+Z$/, "+09:00");
     var msg = {
@@ -473,7 +478,7 @@
       sendBtn.disabled = false;
       sendBtn.textContent = "전송";
       toast(e.message || "전송 실패");
-      if (/키|권한|401|403/.test(e.message || "")) $("modal").classList.add("open");
+      if (/401|키가 만료/.test(e.message || "")) openModal();
     });
   }
 
@@ -503,17 +508,21 @@
     feed.scrollTop = feed.scrollHeight;
     $("jumpBtn").classList.remove("show");
   });
-  $("keyBtn").addEventListener("click", function () {
-    $("tokenInput").value = token();
-    $("modal").classList.add("open");
-  });
+  $("keyBtn").addEventListener("click", openModal);
   $("modalClose").addEventListener("click", function () { $("modal").classList.remove("open"); });
   $("modalSave").addEventListener("click", function () {
     var v = ($("tokenInput").value || "").trim();
-    try { v ? localStorage.setItem(TOKEN_KEY, v) : localStorage.removeItem(TOKEN_KEY); } catch (e) {}
+    if (v) {
+      try { localStorage.setItem(TOKEN_KEY, v); } catch (e) {}
+      toast("키 저장했어요 — 이제 바로 전송됩니다");
+    } else if (!token()) {
+      toast("키를 입력해 주세요");
+      return;
+    } else {
+      toast("기존 키를 유지합니다");
+    }
     $("modal").classList.remove("open");
     state.etag = null;
-    toast(v ? "키 저장했어요 — 이제 바로 전송됩니다" : "키를 지웠어요");
     load(true);
   });
   $("modal").addEventListener("click", function (e) { if (e.target === $("modal")) $("modal").classList.remove("open"); });
