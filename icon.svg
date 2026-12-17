@@ -1,12 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#b2c7d9"/><stop offset="1" stop-color="#8fa8bd"/>
+      <stop offset="0" stop-color="#F5F6F8"/><stop offset="1" stop-color="#E1E4E8"/>
     </linearGradient>
   </defs>
   <rect width="512" height="512" rx="112" fill="url(#bg)"/>
-  <path d="M256 104c-84 0-152 56-152 125 0 39 22 74 57 97l-14 52 60-32c16 4 32 6 49 6 84 0 152-56 152-125S340 104 256 104z" fill="#fee500"/>
-  <circle cx="196" cy="228" r="17" fill="#3a2a00"/>
-  <circle cx="256" cy="228" r="17" fill="#3a2a00"/>
-  <circle cx="316" cy="228" r="17" fill="#3a2a00"/>
+  <path d="M256 108c-84 0-152 56-152 126 0 39 22 74 57 97l-14 53 61-32c16 4 32 6 48 6 84 0 152-56 152-126S340 108 256 108z" fill="#FFFFFF" stroke="#D7DAE0" stroke-width="6"/>
+  <circle cx="212" cy="212" r="27" fill="#DCFCE7"/>
+  <circle cx="300" cy="212" r="27" fill="#FFE4E6"/>
+  <circle cx="212" cy="300" r="27" fill="#FEF3C7"/>
+  <circle cx="300" cy="300" r="27" fill="#DBEAFE"/>
 </svg>
