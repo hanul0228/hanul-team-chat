@@ -130,7 +130,7 @@
   .tip{margin-top:10px;font-size:11.5px;color:var(--muted);line-height:1.65}
   .toast{position:fixed;left:50%;bottom:128px;transform:translateX(-50%) translateY(20px);background:rgba(24,24,27,.92);color:#fff;font-size:12.5px;font-weight:700;padding:10px 16px;border-radius:12px;opacity:0;transition:.25s;z-index:80;pointer-events:none;max-width:86vw;text-align:center;box-shadow:0 10px 30px rgba(24,24,27,.22)}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-  @media (max-width:420px){ .col{max-width:80%} .htitle h1{font-size:15px} }
+  @media (max-width:420px){ .col{max-width:84%} .htitle h1{font-size:15px} .feed{padding:14px 12px 20px} }
 </style>
 </head>
 <body>
@@ -167,7 +167,7 @@
       <button class="chip" data-mention="@뮤즈"><i class="d d-muse"></i>뮤즈</button>
     </div>
     <div class="sendrow">
-      <textarea id="input" rows="1" placeholder="할 말을 한 줄로… (@멘션 붙이면 그 사람만 깨어나요)"></textarea>
+      <textarea id="input" rows="1" placeholder="메시지 입력 (@멘션하면 그 사람만)"></textarea>
       <button class="send" id="sendBtn">전송</button>
     </div>
     <div class="footinfo">
