@@ -1,7 +1,7 @@
 {
-  "name": "한울 4인방 팀톡",
-  "short_name": "4인방 톡",
-  "description": "한울 · 피클 · 키링 · 부이 · 뮤즈 4인방 단톡방",
+  "name": "한울 5인방 팀톡",
+  "short_name": "5인방 톡",
+  "description": "한울 · 피클 · 키링 · 부이 · 뮤즈 · 버드 5인방 단톡방",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

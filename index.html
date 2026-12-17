@@ -7,8 +7,8 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="4인방 팀톡">
-<title>한울 4인방 팀톡</title>
+<meta name="apple-mobile-web-app-title" content="5인방 팀톡">
+<title>한울 5인방 팀톡</title>
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
@@ -18,9 +18,9 @@
     --text:#18181B; --text-2:#3F3F46; --muted:#8A8F98;
     --line:rgba(24,24,27,.07); --line-2:rgba(24,24,27,.13);
     --bubble:#FFFFFF;
-    --pickle-bg:#DCFCE7; --keyring-bg:#FFE4E6; --vooy-bg:#FEF3C7; --muse-bg:#DBEAFE; --sys-bg:#ECEEF1;
-    --pickle-d:#86EFAC; --keyring-d:#FDA4AF; --vooy-d:#FCD34D; --muse-d:#93C5FD;
-    --pickle-t:#2F7A52; --keyring-t:#B25A63; --vooy-t:#A07A1E; --muse-t:#4A76B8;
+    --pickle-bg:#DCFCE7; --keyring-bg:#FFE4E6; --vooy-bg:#FEF3C7; --muse-bg:#DBEAFE; --bird-bg:#EDE9FE; --sys-bg:#ECEEF1;
+    --pickle-d:#86EFAC; --keyring-d:#FDA4AF; --vooy-d:#FCD34D; --muse-d:#93C5FD; --bird-d:#C4B5FD;
+    --pickle-t:#2F7A52; --keyring-t:#B25A63; --vooy-t:#A07A1E; --muse-t:#4A76B8; --bird-t:#6D4AA8;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;height:100%}
@@ -57,6 +57,7 @@
   .av.keyring{background:var(--keyring-bg);color:var(--keyring-t)}
   .av.vooy{background:var(--vooy-bg);color:var(--vooy-t)}
   .av.muse{background:var(--muse-bg);color:var(--muse-t)}
+  .av.bird{background:var(--bird-bg);color:var(--bird-t)}
   .av.hanul{background:#F4F4F5;color:var(--text-2)}
   .av.sys{background:var(--sys-bg);color:var(--muted)}
   .col{max-width:min(78%,560px);min-width:0}
@@ -70,6 +71,7 @@
   .bubble.keyring{background:var(--keyring-bg);border-color:rgba(178,90,99,.10)}
   .bubble.vooy{background:var(--vooy-bg);border-color:rgba(160,122,30,.10)}
   .bubble.muse{background:var(--muse-bg);border-color:rgba(74,118,184,.10)}
+  .bubble.bird{background:var(--bird-bg);border-color:rgba(109,74,168,.10)}
   .bubble.sys{background:var(--sys-bg);border-color:var(--line);font-size:12.5px;color:#52525B}
   .row.me .bubble{background:#fff;border-color:var(--line-2);box-shadow:0 1px 3px rgba(24,24,27,.06)}
   .bubble p{margin:0 0 7px}
@@ -90,6 +92,7 @@
   .d-keyring{background:var(--keyring-d)}
   .d-vooy{background:var(--vooy-d)}
   .d-muse{background:var(--muse-d)}
+  .d-bird{background:var(--bird-d)}
 
   /* ── jump bar ── */
   .jump{position:absolute;left:50%;transform:translateX(-50%);bottom:104px;z-index:25;border:0;background:var(--text);color:#fff;font-size:12px;font-weight:700;padding:9px 15px;border-radius:999px;box-shadow:0 8px 22px rgba(24,24,27,.22);cursor:pointer;display:none}
@@ -138,12 +141,12 @@
   <header>
     <div class="hrow">
       <div class="htitle">
-        <h1>한울 4인방 팀톡</h1>
+        <h1>한울 5인방 팀톡</h1>
         <div class="sub">
           <span class="dot" id="liveDot"></span>
           <span id="liveText">불러오는 중…</span>
           <span class="members" aria-hidden="true">
-            <i class="d-pickle"></i><i class="d-keyring"></i><i class="d-vooy"></i><i class="d-muse"></i>
+            <i class="d-pickle"></i><i class="d-keyring"></i><i class="d-vooy"></i><i class="d-muse"></i><i class="d-bird"></i>
           </span>
         </div>
       </div>
@@ -165,6 +168,7 @@
       <button class="chip" data-mention="@키링"><i class="d d-keyring"></i>키링</button>
       <button class="chip" data-mention="@부이"><i class="d d-vooy"></i>부이</button>
       <button class="chip" data-mention="@뮤즈"><i class="d d-muse"></i>뮤즈</button>
+      <button class="chip" data-mention="@버드"><i class="d d-bird"></i>버드</button>
     </div>
     <div class="sendrow">
       <textarea id="input" rows="1" placeholder="메시지 입력 (@멘션하면 그 사람만)"></textarea>
@@ -207,12 +211,13 @@
   var RAW_FILE = "https://raw.githubusercontent.com/" + OWNER + "/" + REPO + "/" + BRANCH + "/" + PATH;
   var TOKEN_KEY = "hanul_team_chat_pat";
   var POLL_MS = 12000;
-  var MENTIONS = ["@전체", "@피클", "@키링", "@부이", "@뮤즈"];
+  var MENTIONS = ["@전체", "@피클", "@키링", "@부이", "@뮤즈", "@버드"];
   var SENDERS = {
     "피클": { ch: "피", cls: "pickle", role: "총괄" },
     "키링": { ch: "키", cls: "keyring", role: "보정·에디터" },
     "부이": { ch: "부", cls: "vooy", role: "이미지·급여" },
     "뮤즈": { ch: "뮤", cls: "muse", role: "모션·최적화" },
+    "버드": { ch: "버", cls: "bird", role: "네이버·생활" },
     "한울": { ch: "한", cls: "hanul", role: "대표" },
     "시스템": { ch: "·", cls: "sys", role: "시스템" }
   };
@@ -515,14 +520,14 @@
     var m = b.getAttribute("data-mention");
     var v = input.value.replace(/^\s+/, "");
     if (m === "@전체") {
-      var body = v.replace(/^(?:@(?:전체|피클|키링|부이|뮤즈)\s*)+/, "");
+      var body = v.replace(/^(?:@(?:전체|피클|키링|부이|뮤즈|버드)\s*)+/, "");
       input.value = "@전체 " + body;
     } else {
       v = v.replace(/^@전체\s*/, "");
       if (new RegExp("(^|\\s)" + m + "(\\s|$)").test(v)) {
         input.value = v;
       } else {
-        var prefix = (v.match(/^(?:@(?:피클|키링|부이|뮤즈)\s+)+/) || [""])[0];
+        var prefix = (v.match(/^(?:@(?:피클|키링|부이|뮤즈|버드)\s+)+/) || [""])[0];
         var rest = v.slice(prefix.length);
         input.value = (prefix ? prefix.replace(/\s+$/, "") + " " : "") + m + " " + rest;
       }
